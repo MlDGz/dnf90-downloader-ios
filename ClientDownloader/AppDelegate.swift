@@ -707,9 +707,9 @@ final class DownloadViewController: UIViewController, URLSessionDownloadDelegate
         progressBar.setProgress(CGFloat(fraction))
         percentLabel.text = "\(Int(fraction * 100))%"
         leftMeta.text = "已下载 \(formatGB(Double(bytesWritten))) / \(formatGB(Double(total)))"
-        if phase == .downloading, speedMBps > 0.01 {
+        if case .downloading = phase, speedMBps > 0.01 {
             let remain = Double(max(0, total - bytesWritten)) / 1_048_576.0 / speedMBps
-            rightMeta.text = String(format: "%.1f MB/s · 剩余约 %@", speedMBps, formatRemaining(remain))
+            rightMeta.text = String(format: "%.1f MB/s", speedMBps) + " · 剩余约 " + formatRemaining(remain)
         }
     }
 
