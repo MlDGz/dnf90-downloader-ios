@@ -1,0 +1,40 @@
+name: ClientDownloader
+options:
+  bundleIdPrefix: com.mldgz
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+targets:
+  ClientDownloader:
+    type: application
+    platform: iOS
+    sources:
+      - path: ClientDownloader
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mldgz.clientdownload
+        PRODUCT_NAME: ClientDownloader
+        INFOPLIST_FILE: ClientDownloader/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_BITCODE: NO
+schemes:
+  ClientDownloader:
+    build:
+      targets:
+        ClientDownloader: all
+    archive:
+      customArchiveName: ClientDownloader
